@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduNest – My First Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+    h1 { margin-bottom: 0; }
+    p  { color: #555; margin-top: 5px; }
+    .container {
+      max-width: 400px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 28px;
+      font-size: 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #45a049; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .hidden { display: none; }
+    a.small { display:block; margin-top:10px; font-size:14px; cursor:pointer; color:#0077cc; }
+    a.small:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to EduNest</h1>
+    <p>Cloud-synced study platform</p>
+  </header>
+
+  <!-- Home Section -->
+  <div class="container" id="home">
+    <button class="btn" onclick="showSection('login')">Login</button>
+    <button class="btn" onclick="showSection('signup')">Sign Up</button>
+  </div>
+
+  <!-- Login Section -->
+  <div class="container hidden" id="login">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button class="btn" onclick="alert('Login clicked! (Backend not connected)')">Login</button>
+    <a class="small" onclick="showSection('home')">← Back to Home</a>
+  </div>
+
+  <!-- Sign Up Section -->
+  <div class="container hidden" id="signup">
+    <h2>Sign Up</h2>
+    <input type="text" placeholder="Username">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button class="btn" onclick="alert('Sign-up clicked! (Backend not connected)')">Create Account</button>
+    <a class="small" onclick="showSection('home')">← Back to Home</a>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.getElementById('home').classList.add('hidden');
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('signup').classList.add('hidden');
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  </script>
+
+</body>
+</html>
